@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- NeoForge builds for 1.21.1 and 26.3. They need Kotlin for Forge.
+
 ## [0.1.1] - 2026-12-20
 
 ### Changed

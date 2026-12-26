@@ -11,3 +11,11 @@ publish.github = "Deftu/MineBench"
 ["1.21.1"]
 mod.mc_compat = ">=1.21 <=1.21.1"
 mod.mc_releases = ["1.21", "1.21.1"]
+
+["1.21.1-neoforge"]
+mod.mc_compat = "1.21.1"
+mod.mc_releases = ["1.21.1"]
+
+["26.3-neoforge"]
+deps.neoforge = "26.3.0.118"
+deps.kotlinforforge = "6.6.0"
