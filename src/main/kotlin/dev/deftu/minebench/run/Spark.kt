@@ -1,14 +1,14 @@
 package dev.deftu.minebench.run
 
 import dev.deftu.minebench.api.MetricKind
-import net.fabricmc.loader.api.FabricLoader
+import dev.deftu.minebench.platform.Loader
 
 object Spark {
     private const val CPU_PROCESS = "spark.cpu_process"
     private const val CPU_SYSTEM = "spark.cpu_system"
     private const val MSPT = "spark.mspt"
 
-    val available: Boolean by lazy { FabricLoader.getInstance().isModLoaded("spark") }
+    val available: Boolean by lazy { Loader.isModLoaded("spark") }
 
     fun declare(metrics: CaseMetrics) {
         if (!available) return

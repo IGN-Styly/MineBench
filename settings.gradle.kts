@@ -44,6 +44,17 @@ plugins {
 }
 
 polyfrost {
+    versions(
+        "1.8.9-ornithe",
+        "1.21.1-fabric",
+        "1.21.1-neoforge",
+        "1.21.11-fabric",
+        "26.1-fabric",
+        "26.2-fabric",
+        "26.3-fabric",
+        "26.3-neoforge",
+        "26.4-fabric",
+    )
     vcsVersion = "26.3-fabric"
 }
 

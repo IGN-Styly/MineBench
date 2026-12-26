@@ -5,12 +5,11 @@ import dev.deftu.minebench.api.Availability
 import dev.deftu.minebench.api.BenchmarkCase
 import dev.deftu.minebench.api.BenchmarkListener
 import dev.deftu.minebench.api.BenchmarkSuite
-import dev.deftu.minebench.api.MineBenchEntrypoint
 import dev.deftu.minebench.api.Scene
 import dev.deftu.minebench.api.SceneMode
 import dev.deftu.minebench.api.SuiteRegistry
 import dev.deftu.minebench.api.SystemInfoSource
-import net.fabricmc.loader.api.FabricLoader
+import dev.deftu.minebench.platform.Loader
 
 object Suites {
     const val DEFAULT_ID = "minebench:default"
@@ -34,11 +33,11 @@ object Suites {
         infoSources.clear()
         all = emptyList()
         if (scenes != null) add(builtIn(scenes), MineBench.ID)
-        if (scenes != null && FabricLoader.getInstance().isDevelopmentEnvironment) SelfTest.registerSuites(registry(MineBench.ID), scenes)
-        for (container in FabricLoader.getInstance().getEntrypointContainers("minebench", MineBenchEntrypoint::class.java)) {
-            val modId = container.provider.metadata.id
+        if (scenes != null && Loader.isDevelopment) SelfTest.registerSuites(registry(MineBench.ID), scenes)
+        for (entrypoint in Loader.entrypoints()) {
+            val modId = entrypoint.modId
             try {
-                container.entrypoint.registerSuites(registry(modId))
+                entrypoint.create().registerSuites(registry(modId))
             } catch (error: Throwable) {
                 MineBench.LOGGER.error("{} failed to register its MineBench suites", modId, error)
             }
@@ -68,8 +67,7 @@ object Suites {
     }
 
     fun availability(case: BenchmarkCase): Availability {
-        val loader = FabricLoader.getInstance()
-        val missing = case.requiredMods.filterNot { loader.isModLoaded(it) }
+        val missing = case.requiredMods.filterNot { Loader.isModLoaded(it) }
         if (missing.isNotEmpty()) return Availability.unavailable("Needs ${missing.joinToString()}, which isn't installed")
         return runCatching { case.availability() }.getOrElse { Availability.unavailable("The availability check failed: ${it.message}") }
     }

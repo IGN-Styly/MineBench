@@ -1,7 +1,6 @@
 package dev.deftu.minebench.platform
 
 import dev.deftu.minebench.MineBench
-import net.fabricmc.loader.api.FabricLoader
 import com.sun.management.OperatingSystemMXBean
 import java.lang.management.ManagementFactory
 import java.util.Locale
@@ -109,9 +108,7 @@ object SystemInfo {
         return system
     }
 
-    fun mods(): List<String> = FabricLoader.getInstance().allMods
-        .map { "${it.metadata.id} ${it.metadata.version.friendlyString}" }
-        .sorted()
+    fun mods(): List<String> = Loader.mods().map { (id, version) -> "$id $version" }.sorted()
 
     private fun cpuName(): String {
         val os = System.getProperty("os.name").lowercase(Locale.ROOT)

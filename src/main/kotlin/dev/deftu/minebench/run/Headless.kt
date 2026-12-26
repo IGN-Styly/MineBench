@@ -7,11 +7,18 @@ import dev.deftu.minebench.suite.Suites
 object Headless {
     private var handled = false
 
+    private val request: String?
+        get() = System.getProperty("minebench.run")?.takeIf { it.isNotBlank() }
+
+    @JvmStatic
+    val requested: Boolean
+        get() = request != null
+
     @JvmStatic
     fun onTitleScreen() {
         if (handled) return
         handled = true
-        val request = System.getProperty("minebench.run")?.takeIf { it.isNotBlank() } ?: return
+        val request = request ?: return
         MineBench.ensureSuites()
         val whole = Suites[request] != null || request == "default"
         val suiteId = if (whole) request else request.substringBeforeLast(':')

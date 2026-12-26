@@ -1,6 +1,5 @@
 package dev.deftu.minebench.platform
 
-import net.fabricmc.loader.api.FabricLoader
 import net.minecraft.client.Minecraft
 import net.minecraft.server.MinecraftServer
 import java.io.File
@@ -29,7 +28,7 @@ object Platform {
         get() = Minecraft.getInstance()
 
     val minecraftVersion: String
-        get() = FabricLoader.getInstance().getModContainer("minecraft").map { it.metadata.version.friendlyString }.orElse("unknown")
+        get() = Loader.modVersion("minecraft") ?: "unknown"
 
     val gameDirectory: File
         get() = mc.gameDirectory

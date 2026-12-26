@@ -75,6 +75,13 @@ Register a `minebench` entrypoint in your `fabric.mod.json`. It works on Fabric 
 }
 ```
 
+On NeoForge, name the class in your `neoforge.mods.toml` instead:
+
+```toml
+[modproperties.example]
+minebench = ["com.example.ExampleBenchmarks"]
+```
+
 ```kotlin
 object ExampleBenchmarks : MineBenchEntrypoint {
     override fun registerSuites(registry: SuiteRegistry) {
@@ -116,8 +123,8 @@ object ExampleBenchmarks : MineBenchEntrypoint {
 ---
 
 ## Requirements
-- Fabric Loader, or Ornithe on 1.8.9
-- Fabric Language Kotlin
+- Fabric Loader, or Ornithe on 1.8.9, with Fabric Language Kotlin
+- NeoForge on 1.21.1 and 26.3, with Kotlin for Forge
 
 ## Supported versions
 1.8.9, 1.21.1, 1.21.11, 26.1, 26.2, 26.3 and 26.4.
